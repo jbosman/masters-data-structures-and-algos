@@ -1,6 +1,7 @@
-function traverse(node: BinaryNode<number>, path: number[]) {
-    if (node.left) traverse(node.left, path);
-    if (node.right) traverse(node.right, path);
+function traverse(node: BinaryNode<number> | null, path: number[]) {
+    if (!node) return;
+    traverse(node.left, path);
+    traverse(node.right, path);
     path.push(node.value);
 }
 

@@ -1,7 +1,8 @@
-function traverse(node: BinaryNode<number>, path: number[]) {
+function traverse(node: BinaryNode<number> | null, path: number[]) {
+    if (!node) return;
     path.push(node.value);
-    if (node.left) traverse(node.left, path);
-    if (node.right) traverse(node.right, path);
+    traverse(node.left, path);
+    traverse(node.right, path);
 }
 
 export default function pre_order_search(head: BinaryNode<number>): number[] {
