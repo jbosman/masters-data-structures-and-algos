@@ -1,25 +1,9 @@
-const queue: BinaryNode<number>[] = [];
-
-function enqueue(item: BinaryNode<number>): void {
-    queue.push(item);
-}
-
-function dequeue(): BinaryNode<number> | undefined {
-    return queue.shift();
+function traverse(node: BinaryNode<number> | null, needle: number): boolean {
+    if (!node) return false;
+    if (node.value === needle) return true;
+    return traverse(needle < node.value ? node.left : node.right, needle);
 }
 
 export default function dfs(head: BinaryNode<number>, needle: number): boolean {
-    enqueue(head);
-
-    while (queue.length) {
-        const currentNode = dequeue() as BinaryNode<number>;
-
-        if (currentNode?.value === needle) {
-            return true;
-        }
-        if (currentNode.left) enqueue(currentNode.left);
-        if (currentNode.right) enqueue(currentNode.right);
-    }
-
-    return false;
+    return traverse(head, needle);
 }
