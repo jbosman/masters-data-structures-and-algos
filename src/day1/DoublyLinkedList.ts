@@ -1,27 +1,141 @@
-export default class DoublyLinkedList<T> {
-    public length: number;
+class Node<T> {
+    public value: T;
+    public next: Node<T> | null = null;
+    public prev: Node<T> | null = null;
 
-    
-
-    constructor() {
+    constructor(item: T) {
+        this.value = item;
     }
+}
+
+export default class DoublyLinkedList<T> {
+    public length: number = 0;
+    public head: Node<T> | null = null;
+    public tail: Node<T> | null = null;
+
+    constructor() {}
 
     prepend(item: T): void {
+        const node = new Node(item);
+        this.length++;
 
-}
+        if (!this.head) {
+            this.head = this.tail = node;
+            return;
+        }
+
+        this.head.prev = node;
+        node.next = this.head;
+        this.head = node;
+    }
     insertAt(item: T, idx: number): void {
+        if (idx > this.length) return;
+        if (idx === 0) {
+            this.prepend(item);
+            return;
+        }
+        if (idx === this.length) {
+            this.append(item);
+            return;
+        }
 
-}
+        const followingNode: Node<T> = this.getAt(idx) as Node<T>;
+        const newNode = new Node(item);
+        this.length++;
+
+        if (followingNode?.prev) {
+            followingNode.prev.next = newNode;
+            newNode.prev = followingNode.prev;
+        } else {
+            this.head = newNode;
+        }
+
+        newNode.next = followingNode;
+        followingNode.prev = newNode;
+    }
     append(item: T): void {
+        const node = new Node(item);
+        this.length++;
 
-}
+        if (!this.tail) {
+            this.tail = this.head = node;
+            return;
+        }
+
+        this.tail.next = node;
+        node.prev = this.tail;
+        this.tail = node;
+    }
     remove(item: T): T | undefined {
-
-}
+        const node = this.getNode(item);
+        return this.removeNode(node);
+    }
     get(idx: number): T | undefined {
-
-}
+        return this.getAt(idx)?.value;
+    }
     removeAt(idx: number): T | undefined {
+        const node = this.getAt(idx);
+        return this.removeNode(node);
+    }
 
-}
+    private getAt(idx: number): Node<T> | undefined {
+        if (idx >= this.length) return undefined;
+
+        for (
+            let currentNode = this.head, nodeIdx = 0;
+            currentNode;
+            currentNode = currentNode.next, nodeIdx++
+        ) {
+            if (idx === nodeIdx) {
+                return currentNode;
+            }
+        }
+
+        return undefined;
+    }
+
+    private getNode(item: T): Node<T> | undefined {
+        if (this.length === 0) return undefined;
+
+        for (
+            let currentNode = this.head;
+            currentNode;
+            currentNode = currentNode.next
+        ) {
+            if (currentNode.value === item) {
+                return currentNode;
+            }
+        }
+
+        return undefined;
+    }
+
+    private removeNode(node: Node<T> | undefined): T | undefined {
+        if (!node) return undefined;
+        if (!this.head) return undefined;
+
+        this.length--;
+
+        if (this.length === 0) {
+            this.head = this.tail = null;
+            return node.value;
+        }
+
+        if (node.prev) {
+            node.prev.next = node.next;
+        } else {
+            this.head = node.next;
+        }
+
+        if (node.next) {
+            node.next.prev = node.prev;
+        } else {
+            this.tail = node.prev;
+        }
+
+        node.prev = null;
+        node.next = null;
+
+        return node.value;
+    }
 }
